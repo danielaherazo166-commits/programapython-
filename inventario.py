@@ -1,48 +1,20 @@
+import unicodedata
+
+def sin_tilde(texto):
+    texto = unicodedata.normalize('NFD', texto)
+    texto = ''.join(c for c in texto if unicodedata.category(c) != 'Mn')
+    return texto.lower()
+
 inventario = [
-    {"nombre": "Arroz", "precio": 3500, "cantidad": 20},
-    {"nombre": "Frijoles", "precio": 4000, "cantidad": 15},
-    {"nombre": "Aceite", "precio": 8000, "cantidad": 10},
+    {"nombre": "Aceite", "precio": 5000, "cantidad": 10},
     {"nombre": "Azucar", "precio": 3000, "cantidad": 25},
-    {"nombre": "Leche", "precio": 4500, "cantidad": 12},
+    {"nombre": "Leche", "precio": 4000, "cantidad": 15}
 ]
 
-def mostrar_inventario():
-    print("\n--- Inventario ---")
-    for producto in inventario:
-        print(f"Nombre: {producto['nombre']} - Precio: {producto['precio']} - Cantidad: {producto['cantidad']}")
-
-def agregar_producto(nombre, precio, cantidad):
-    inventario.append({"nombre": nombre, "precio": precio, "cantidad": cantidad})
-    print("Producto agregado con exito.")
-
-def buscar_producto(nombre):
-    for producto in inventario:
-        if producto["nombre"].lower() == nombre.lower():
-            print(f"Encontrado: {producto['nombre']} - Precio: {producto['precio']} - Cantidad: {producto['cantidad']}")
-            return
-    print("Producto no encontrado.")
-
-def actualizar_producto(nombre):
-    for producto in inventario:
-        if producto["nombre"].lower() == nombre.lower():
-            producto["precio"] = float(input("Nuevo precio: "))
-            producto["cantidad"] = int(input("Nueva cantidad: "))
-            print("Producto actualizado con exito.")
-            return
-    print("Producto no encontrado.")
-
-def eliminar_producto(nombre):
-    for producto in inventario:
-        if producto["nombre"].lower() == nombre.lower():
-            inventario.remove(producto)
-            print("Producto eliminado con exito.")
-            return
-    print("Producto no encontrado.")
-
 while True:
-    print("\n--- Menu Inventario ---")
-    print("1. Agregar producto")
-    print("2. Mostrar inventario")
+    print("\n--- INVENTARIO ---")
+    print("1. Mostrar inventario")
+    print("2. Agregar producto")
     print("3. Buscar producto")
     print("4. Actualizar producto")
     print("5. Eliminar producto")
@@ -50,23 +22,54 @@ while True:
     opcion = input("Elige una opcion: ")
 
     if opcion == "1":
-        nombre = input("Nombre del producto: ")
+        print("\n--- PRODUCTOS ---")
+        for p in inventario:
+            print(f"{p['nombre']} - Precio: {p['precio']} - Cantidad: {p['cantidad']}")
+
+    elif opcion == "2":
+        nombre = input("Nombre: ")
+        encontrado = None
+        for p in inventario:
+            if sin_tilde(p["nombre"]) == sin_tilde(nombre):
+                encontrado = p
+
         precio = float(input("Precio: "))
         cantidad = int(input("Cantidad: "))
-        agregar_producto(nombre, precio, cantidad)
-    elif opcion == "2":
-        mostrar_inventario()
+
+        if encontrado:
+            encontrado["precio"] = precio
+            encontrado["cantidad"] = cantidad
+            print(f"Actualizado: {encontrado['nombre']} - Precio: {precio} - Cantidad: {cantidad}")
+        else:
+            inventario.append({"nombre": nombre, "precio": precio, "cantidad": cantidad})
+            print(f"Agregado: {nombre} - Precio: {precio} - Cantidad: {cantidad}")
+
     elif opcion == "3":
         nombre = input("Nombre a buscar: ")
-        buscar_producto(nombre)
+        encontrado = False
+        for p in inventario:
+            if sin_tilde(p["nombre"]) == sin_tilde(nombre):
+                print(f"Encontrado: {p['nombre']} - Precio: {p['precio']} - Cantidad: {p['cantidad']}")
+                encontrado = True
+        if not encontrado:
+            print("Producto no encontrado")
+
     elif opcion == "4":
         nombre = input("Nombre a actualizar: ")
-        actualizar_producto(nombre)
+        for p in inventario:
+            if sin_tilde(p["nombre"]) == sin_tilde(nombre):
+                p["precio"] = float(input("Nuevo precio: "))
+                p["cantidad"] = int(input("Nueva cantidad: "))
+                print(f"Actualizado: {p['nombre']} - Precio: {p['precio']} - Cantidad: {p['cantidad']}")
+
     elif opcion == "5":
         nombre = input("Nombre a eliminar: ")
-        eliminar_producto(nombre)
+        inventario = [p for p in inventario if sin_tilde(p["nombre"]) != sin_tilde(nombre)]
+        print("Producto eliminado")
+
     elif opcion == "6":
-        print("Saliendo del inventario. Hasta luego!")
+        print("Gracias, hasta luego")
         break
+
     else:
-        print("Opcion no valida, intenta de nuevo.")
+        print("Opcion no valida")
