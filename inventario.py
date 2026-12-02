@@ -1,52 +1,72 @@
-# Problema 3 - Inventario
-# Autora: Daniela Herazo
-
-# Inventario inicial con 5 productos
 inventario = [
     {"nombre": "Arroz", "precio": 3500, "cantidad": 20},
-    {"nombre": "Azucar", "precio": 2800, "cantidad": 15},
-    {"nombre": "Aceite", "precio": 12000, "cantidad": 10},
-    {"nombre": "Leche", "precio": 4500, "cantidad": 25},
-    {"nombre": "Huevos", "precio": 15000, "cantidad": 12},
+    {"nombre": "Frijoles", "precio": 4000, "cantidad": 15},
+    {"nombre": "Aceite", "precio": 8000, "cantidad": 10},
+    {"nombre": "Azucar", "precio": 3000, "cantidad": 25},
+    {"nombre": "Leche", "precio": 4500, "cantidad": 12},
 ]
 
 def mostrar_inventario():
-    print("\n--- INVENTARIO ---")
+    print("\n--- Inventario ---")
     for producto in inventario:
-        total = producto["precio"] * producto["cantidad"]
-        print(f"{producto['nombre']} - Precio: ${producto['precio']} - Cantidad: {producto['cantidad']} - Total: ${total}")
+        print(f"Nombre: {producto['nombre']} - Precio: {producto['precio']} - Cantidad: {producto['cantidad']}")
 
-def agregar_producto():
-    nombre = input("Nombre del producto: ")
-    precio = float(input("Precio: "))
-    cantidad = int(input("Cantidad: "))
+def agregar_producto(nombre, precio, cantidad):
     inventario.append({"nombre": nombre, "precio": precio, "cantidad": cantidad})
-    print(f"Producto {nombre} agregado con exito.")
+    print("Producto agregado con exito.")
 
-def buscar_producto():
-    nombre = input("Nombre a buscar: ")
+def buscar_producto(nombre):
     for producto in inventario:
         if producto["nombre"].lower() == nombre.lower():
-            print(f"Encontrado: {producto}")
+            print(f"Encontrado: {producto['nombre']} - Precio: {producto['precio']} - Cantidad: {producto['cantidad']}")
             return
     print("Producto no encontrado.")
 
-# Programa principal
+def actualizar_producto(nombre):
+    for producto in inventario:
+        if producto["nombre"].lower() == nombre.lower():
+            producto["precio"] = float(input("Nuevo precio: "))
+            producto["cantidad"] = int(input("Nueva cantidad: "))
+            print("Producto actualizado con exito.")
+            return
+    print("Producto no encontrado.")
+
+def eliminar_producto(nombre):
+    for producto in inventario:
+        if producto["nombre"].lower() == nombre.lower():
+            inventario.remove(producto)
+            print("Producto eliminado con exito.")
+            return
+    print("Producto no encontrado.")
+
 while True:
-    print("\n1. Mostrar inventario")
-    print("2. Agregar producto")
+    print("\n--- Menu Inventario ---")
+    print("1. Agregar producto")
+    print("2. Mostrar inventario")
     print("3. Buscar producto")
-    print("4. Salir")
+    print("4. Actualizar producto")
+    print("5. Eliminar producto")
+    print("6. Salir")
     opcion = input("Elige una opcion: ")
 
     if opcion == "1":
-        mostrar_inventario()
+        nombre = input("Nombre del producto: ")
+        precio = float(input("Precio: "))
+        cantidad = int(input("Cantidad: "))
+        agregar_producto(nombre, precio, cantidad)
     elif opcion == "2":
-        agregar_producto()
+        mostrar_inventario()
     elif opcion == "3":
-        buscar_producto()
+        nombre = input("Nombre a buscar: ")
+        buscar_producto(nombre)
     elif opcion == "4":
-        print("Gracias por usar el inventario. ¡Hasta luego!")
+        nombre = input("Nombre a actualizar: ")
+        actualizar_producto(nombre)
+    elif opcion == "5":
+        nombre = input("Nombre a eliminar: ")
+        eliminar_producto(nombre)
+    elif opcion == "6":
+        print("Saliendo del inventario. Hasta luego!")
         break
     else:
         print("Opcion no valida, intenta de nuevo.")
